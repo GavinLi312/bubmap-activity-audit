@@ -1,0 +1,26 @@
+laravel: '@testbench'
+
+providers:
+  - Bubmap\ActivityAudit\ActivityAuditServiceProvider
+  - Spatie\Activitylog\ActivitylogServiceProvider
+  - Spatie\QueryBuilder\QueryBuilderServiceProvider
+
+migrations:
+  - database/migrations
+  - workbench/database/migrations
+
+workbench:
+  start: '/'
+  install: true
+  health: false
+  discovers:
+    web: true
+    api: false
+    commands: false
+    components: false
+    factories: true
+    views: false
+  build:
+    - create-sqlite-db
+    - db-wipe
+    - migrate-fresh
