@@ -4,7 +4,6 @@
     "description": "An audit trail for curated Eloquent models, on top of spatie/laravel-activitylog.",
     "type": "library",
     "license": "MIT",
-    "version": "0.1.0",
     "require": {
         "php": "^8.4",
         "laravel/framework": "^13.0",
