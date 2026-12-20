@@ -27,6 +27,14 @@ class ActivityAuditServiceProvider extends ServiceProvider
             __DIR__.'/../config/audit.php' => config_path('audit.php'),
         ], 'activity-audit-config');
 
+        // The host owns the migration timestamp, and the table is created in
+        // the host's own migration run rather than through
+        // loadMigrationsFrom(), which would try to create it a second time
+        // beside the copy the host already published.
+        $this->publishes([
+            __DIR__.'/../database/migrations' => database_path('migrations'),
+        ], 'activity-audit-migrations');
+
         // The host extends the package model to add whatever its own grid needs,
         // so the policy is bound to the model the log actually resolves to.
         Gate::policy(ActivityModel::resolve(), ActivityPolicy::class);

@@ -27,7 +27,7 @@ class KeywordFilter implements Filter
         $query->where(function (Builder $query) use ($keyword, $escaped): void {
             $query->where('description', 'like', '%'.$escaped.'%')
                 // A record is also found by its key, which is how an admin
-                // reaches "place 412" from the grid.
+                // reaches "record 412" from the grid.
                 ->orWhere('subject_id', $keyword)
                 ->orWhere('log_name', 'like', '%'.$escaped.'%');
         });

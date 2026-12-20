@@ -27,7 +27,7 @@ final readonly class AuditSubject
     /**
      * The page the record is curated on, when the record has one of its own.
      *
-     * A review edited inside its place has no URL that names the review alone,
+     * A child record edited inside its parent has no URL that names it alone,
      * so its edit route stays null and the row offers no way in.
      */
     public function editUrl(Model|string|int $subject): ?string

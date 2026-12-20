@@ -25,6 +25,14 @@ class ActivityPolicy
         return $authUser->can((string) config('audit.permissions.view_any'));
     }
 
+    /**
+     * The permission half of the read right.
+     *
+     * Which record a viewer may open is the host's question, so the trail
+     * endpoint asks the record's own policy as well; this ability is what
+     * lets the trail be read at all. A row is not filtered per account,
+     * because the log names everyone's changes.
+     */
     public function view(Authorizable $authUser, Activity $activity): bool
     {
         return $authUser->can((string) config('audit.permissions.view'));
